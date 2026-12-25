@@ -88,3 +88,27 @@ test('all input rows are accounted for across a shuffled dataset', () => {
     assert.equal(new Set(lines).size,350);
   }
 });
+
+test('spreadsheet separator lines precede the real header and keep source line numbers', () => {
+  for (const sep of [',',';','|','\t']) {
+    for (const first of ['sep='+sep, '"SEP='+sep+'"']) {
+      const input = '\uFEFF'+first+'\r\nid'+sep+'comment\r\n001'+sep+'"a\r\nb"\r\n002'+sep+'c';
+      const result = parse(input);
+      assert.equal(result.delimiter, sep);
+      assert.deepEqual(result.columns, ['id','comment']);
+      assert.deepEqual(result.rows, [
+        {line:3, values:['001','a\nb']}, {line:5, values:['002','c']}
+      ]);
+    }
+  }
+  assert.throws(()=>parse('sep=;\nid;amount\n123'), /Line 3/);
+  assert.throws(()=>parse('sep=;\n'), /header/);
+});
+
+test('separator declarations are restricted to the first complete line', () => {
+  assert.deepEqual(parse('sep=;,amount\nx,1').columns, ['sep=;','amount']);
+  assert.deepEqual(parse('note\nsep=;').rows[0].values, ['sep=;']);
+  assert.deepEqual(parse('sep=;\nid,amount\n1,20', ',').rows[0].values, ['1','20']);
+  const out = compare('sep=;\nid;price\n7;3,20','id,price\n7,3.20',['id'],{decimals:true});
+  assert.equal(out.counts.same, 1);
+});

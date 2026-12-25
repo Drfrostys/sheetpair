@@ -11,6 +11,9 @@ function node(tag,text,cls) {
   if (cls) e.className = cls;
   return e;
 }
+function quantity(n, unit) {
+  return n.toLocaleString() + ' ' + unit + (n === 1 ? '' : 's');
+}
 function source(text, delimiter = '') {
   return {text, delimiter, table:SheetPair.parse(text,delimiter)};
 }
@@ -34,7 +37,7 @@ function refresh(names) {
   $('record').replaceChildren();
   for (const [i,id] of ['a-info','b-info'].entries()) {
     const table = sources[i]?.table;
-    const size = table && table.rows.length.toLocaleString() + ' rows · ' + table.columns.length + ' columns';
+    const size = table && quantity(table.rows.length,'row') + ' · ' + quantity(table.columns.length,'column');
     $(id).textContent = table ? size + ' · ' + ({',':'Comma',';':'Semicolon','\t':'Tab','|':'Pipe'})[table.delimiter] : 'Open, paste or drop a file';
   }
   $('swap').disabled = !sources[0] && !sources[1];

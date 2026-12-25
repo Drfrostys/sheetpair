@@ -4,11 +4,11 @@
 
 Find what changed between two CSV exports. Match records by one or two columns, spot changed cells and see which rows need a human decision. Runs in a browser or from the command line with no packages to install.
 
-**[Try the example](https://rawcdn.githack.com/Drfrostys/sheetpair/497717f2cb426eb9a3119aaaaed0f5b0d700cd72/index.html)** · **[Download the ZIP](https://github.com/Drfrostys/sheetpair/archive/refs/heads/main.zip)** · [Sample exports](examples) · [Report an issue](https://github.com/Drfrostys/sheetpair/issues)
+**[Download SheetPair for offline use](https://github.com/Drfrostys/sheetpair/releases/latest/download/sheetpair-offline.html)** · [Checksum](https://github.com/Drfrostys/sheetpair/releases/latest/download/SHA256SUMS.txt) · **[Try the example](https://rawcdn.githack.com/Drfrostys/sheetpair/v1.1.0/index.html)** · **[Download the ZIP](https://github.com/Drfrostys/sheetpair/archive/refs/heads/main.zip)** · [Sample exports](examples) · [Report an issue](https://github.com/Drfrostys/sheetpair/issues)
 
 ## Try the inventory example
 
-Extract the ZIP and open `index.html` with the JS and CSS files beside it. The example has a comma-separated export and a newer semicolon-separated export. Rows and columns have moved.
+Open `sheetpair-offline.html` or extract the ZIP and open `index.html` with the JS and CSS files beside it. The example has a comma-separated export and a newer semicolon-separated export. Rows and columns have moved.
 
 1. Select **Review**. Both stores sell the same walnut tray, so SKU alone cannot tell us which stock count changed.
 2. Open the group to see the four original rows and their line numbers.
@@ -32,6 +32,20 @@ Clear the example. Drop a UTF-8 file on each slot, or select a slot to paste dat
 - **Reports** cover all groups regardless of filters. Counts only omits all headings and cell values. Full changes includes the underlying rows of all groups except unchanged ones. Review that file before sharing. The viewer shows up to 25 rows per side of a large group.
 
 The app has no upload service, storage or analytics. For private exports, use an inspected local copy offline. Use invented rows when filing a public issue.
+
+## Spreadsheet separator declarations
+
+Some spreadsheet exports start with a line such as `sep=;` or `"sep=|"`. SheetPair reads the next row as the header. Try this in the **Before** slot.
+
+```csv
+sep=;
+id;price
+007;3,20
+```
+
+Paste `id,price` and `007,3.20` on separate lines in **After**, then match on `id`. The price shows as changed until you enable **Match decimals**. Open the changed record to see line 3 on the left and line 2 on the right.
+
+Each input can declare its own comma, semicolon, pipe or literal tab. A manual delimiter choice takes priority. The declaration must occupy the entire first line. See the [LibreOffice CSV filter guide](https://help.libreoffice.org/latest/en-US/text/shared/guide/csv_params.html).
 
 ## Command line
 
@@ -62,8 +76,10 @@ Run `npm test` to check parsing, matching, summaries and CLI behavior. Contribut
 
 ## Single-file version
 
+Open `sheetpair-offline.html` directly in your browser. To check the download on Linux, save `SHA256SUMS.txt` alongside it and run `sha256sum -c SHA256SUMS.txt` in that folder.
+
 Run `npm run build` with Node.js 20 or newer. Copy `dist/index.html` anywhere and open it offline. The page contains the CSS and JavaScript, with no external dependencies. The included Vercel configuration serves the `dist` folder.
 
-The live example uses a public CDN pinned to the first release. Select **Open the page** if the CDN shows its content notice. Use only invented samples there. Keep private data on an inspected offline copy.
+The live example uses a public CDN pinned to version 1.1.0. Select **Open the page** if the CDN shows its content notice. Use only invented samples there. Keep private data on an inspected offline copy.
 
 MIT license.

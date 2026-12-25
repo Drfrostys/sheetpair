@@ -54,6 +54,7 @@
  <h3>Full changes</h3><p>Includes the original records for every changed, added, removed and ambiguous group. This may include private data.</p><button class="primary" id="full">Save changes JSON</button></dialog>
 <dialog id="guide"><div class="row"><h2>Comparing two exports</h2><button class="close" aria-label="Close help">✕</button></div>
 <p><b>Try the example.</b> Select Review and open the duplicated SKU. Choose Location as the second key to see which store changed stock.</p>
+<p><b>Spreadsheet exports.</b> Leave the separator on Auto-detect for files starting with <code>sep=;</code> or a similar declaration. Put column names on the next line.</p>
 <p><b>One group per key.</b> Choose stable identifiers. Suggestions use the first 500 records and can be wrong. Blank or duplicate keys need manual review. Every blank key is kept separate.</p>
 <p><b>Value matching.</b> Text is exact by default. Trim spaces ignores surrounding whitespace in values. Match decimals treats 3.20 and 3,2 as equal. It assumes a decimal separator and no thousands separators. Keys are always exact.</p>
 <p><b>Column changes.</b> New and removed columns appear separately. Only common columns affect a matched row's status. Open a group to see both source records.</p></dialog>

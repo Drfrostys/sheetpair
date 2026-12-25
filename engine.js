@@ -15,9 +15,13 @@ const SheetPair = (() => {
   function parse(input, delimiter = '') {
     if (typeof input !== 'string' || input.length > 3000000) throw Error('Use a file under 3 million characters.');
     const text = input.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
-    const sep = delimiter || detect(text);
+    // A spreadsheet may put its separator on a line before the column names.
+    // Skip only an exact declaration and preserve physical lines for diagnostics.
+    const directive = /^(?:sep=([,;|\t])|"sep=([,;|\t])")\n/i.exec(text);
+    const sep = delimiter || directive?.[1] || directive?.[2] || detect(text);
     if (![',',';','\t','|'].includes(sep)) throw Error('Choose a supported delimiter.');
-    let row = [], field = '', state = 'start', line = 1, start = 1;
+    let row = [], field = '', state = 'start';
+    let line = directive ? 2 : 1, start = line;
     let columns = null;
     const rows = [];
     function pushField() {
@@ -43,7 +47,7 @@ const SheetPair = (() => {
       }
       row = [];
     }
-    for (let i=0; i<text.length; i++) {
+    for (let i=directive?.[0].length ?? 0; i<text.length; i++) {
       const ch = text[i];
       if (state === 'quoted') {
         if (ch === '"') {
