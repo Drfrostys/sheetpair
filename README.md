@@ -4,7 +4,7 @@
 
 Find what changed between two CSV exports. Match records by one or two columns, spot changed cells and see which rows need a human decision. Runs in a browser or from the command line with no packages to install.
 
-**[Download SheetPair for offline use](https://github.com/Drfrostys/sheetpair/releases/latest/download/sheetpair-offline.html)** · [Checksum](https://github.com/Drfrostys/sheetpair/releases/latest/download/SHA256SUMS.txt) · **[Try the example](https://rawcdn.githack.com/Drfrostys/sheetpair/v1.1.0/index.html)** · **[Download the ZIP](https://github.com/Drfrostys/sheetpair/archive/refs/heads/main.zip)** · [Sample exports](examples) · [Report an issue](https://github.com/Drfrostys/sheetpair/issues)
+**[Download SheetPair for offline use](https://github.com/Drfrostys/sheetpair/releases/latest/download/sheetpair-offline.html)** · [Checksum](https://github.com/Drfrostys/sheetpair/releases/latest/download/SHA256SUMS.txt) · **[Download source ZIP](https://github.com/Drfrostys/sheetpair/archive/refs/heads/main.zip)** · [Sample exports](examples) · [Report an issue](https://github.com/Drfrostys/sheetpair/issues)
 
 ## Try the inventory example
 
@@ -80,6 +80,6 @@ Open `sheetpair-offline.html` directly in your browser. To check the download on
 
 Run `npm run build` with Node.js 20 or newer. Copy `dist/index.html` anywhere and open it offline. The page contains the CSS and JavaScript, with no external dependencies. The included Vercel configuration serves the `dist` folder.
 
-The live example uses a public CDN pinned to version 1.1.0. Select **Open the page** if the CDN shows its content notice. Use only invented samples there. Keep private data on an inspected offline copy.
+The offline file starts with an invented example. Review the source and check the file before using it with private data.
 
 MIT license.
