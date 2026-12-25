@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Compare CSV exports locally by key, inspect individual cell changes and review duplicate records.">
+<title>SheetPair · Compare CSV files</title>
+<link rel="stylesheet" href="style.css"><script defer src="engine.js"></script><script defer src="ui.js"></script>
+</head>
+<body>
+<header><div class="wrap row">
+ <div class="brand"><svg viewBox="0 0 44 40" width="44" height="40" aria-hidden="true"><rect x="2" y="3" width="26" height="29" rx="5" fill="#3063e8"/><rect x="16" y="10" width="26" height="29" rx="5" fill="#ffbc43"/><path d="M16 15a5 5 0 0 1 5-5h7v17a5 5 0 0 1-5 5h-7z" fill="#253754"/><path d="M7 10h6M7 16h6M33 25h4M33 31h4" stroke="white" stroke-width="2"/></svg>SheetPair</div>
+ <div class="row"><button id="demo">Load example</button><button id="reset">Clear</button><button class="navbtn" id="about">Help</button></div>
+</div></header>
+<main class="wrap">
+ <div class="heading"><div><div class="eyebrow">CSV COMPARISON</div><h1>What changed?</h1><p>Match rows by key, even when the two exports are in a different order.</p></div>
+ <button class="primary" id="export"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M3 13v5h14v-5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>Export report</button>
+ </div>
+ <div class="sources">
+  <button id="before" class="source"><span class="flag">A</span><span class="slot"><strong>Before</strong><span id="a-info"></span></span><span class="change">Edit</span></button>
+  <button id="swap" aria-label="Swap before and after" title="Swap before and after"><svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h17m-5-5 5 5-5 5m6 3H4m5-5-5 5 5 5" stroke="currentColor" fill="none" stroke-width="1.7"/></svg></button>
+  <button id="after" class="source"><span class="flag">B</span><span class="slot"><strong>After</strong><span id="b-info"></span></span><span class="change">Edit</span></button>
+ </div>
+ <div id="config">
+  <div class="settings">
+   <label for="first">Match on</label><select id="first" aria-label="First key"></select><select id="second" aria-label="Optional second key"></select>
+   <button id="suggest">Suggest key</button>
+   <div class="row options"><label><input id="trim" type="checkbox">Trim spaces</label><label><input id="decimal" type="checkbox">Match decimals</label></div>
+  </div>
+  <p id="hint"></p>
+ </div>
+ <p id="message" role="status"></p>
+ <div id="results" hidden>
+  <div class="stats" id="tabs" role="group" aria-label="Filter comparison by result"></div>
+  <section>
+   <div class="controls"><h2 id="count"></h2><input type="search" id="search" aria-label="Search records" placeholder="Search any value…"></div>
+   <div id="table"></div>
+   <div class="pager"><span id="page"></span><div class="row"><button id="prev">Previous</button><button id="next">Next</button></div></div>
+  </section>
+ </div>
+ <footer>Files are processed in this tab. Use a downloaded copy offline for private data.</footer>
+</main>
+<dialog id="edit">
+ <div class="row"><h2 id="edit-title">Edit</h2><button class="close" aria-label="Close editor">✕</button></div>
+ <p>Choose a UTF-8 text file or paste your data below. Include column headings.</p>
+ <div class="row"><button id="file">Open file</button><input type="file" id="upload" hidden>
+ <select id="sep" aria-label="Delimiter"><option value="">Auto-detect</option><option value=",">Comma</option><option value=";">Semicolon</option><option value="tab">Tab</option><option value="|">Pipe</option></select></div>
+ <textarea id="input" aria-label="CSV input" autocapitalize="off" autocomplete="off" spellcheck="false" wrap="off"></textarea>
+ <div class="row"><p role="alert" id="problem"></p><button class="primary" id="apply">Use this data</button></div>
+</dialog>
+<dialog id="detail"><div class="row"><h2>Record details</h2><button class="close" aria-label="Close details">✕</button></div><div id="record"></div></dialog>
+<dialog id="download"><div class="row"><h2>Export report</h2><button class="close" aria-label="Close export">✕</button></div><p>Both options cover all groups. Filters and search affect the screen only.</p>
+ <h3>Counts only</h3><p>Group totals and numbers of new or removed columns. Excludes column names, keys and cell values.</p><button id="summary">Save summary JSON</button>
+ <h3>Full changes</h3><p>Includes the original records for every changed, added, removed and ambiguous group. This may include private data.</p><button class="primary" id="full">Save changes JSON</button></dialog>
+<dialog id="guide"><div class="row"><h2>Comparing two exports</h2><button class="close" aria-label="Close help">✕</button></div>
+<p><b>Try the example.</b> Select Review and open the duplicated SKU. Choose Location as the second key to see which store changed stock.</p>
+<p><b>One group per key.</b> Choose stable identifiers. Suggestions use the first 500 records and can be wrong. Blank or duplicate keys need manual review. Every blank key is kept separate.</p>
+<p><b>Value matching.</b> Text is exact by default. Trim spaces ignores surrounding whitespace in values. Match decimals treats 3.20 and 3,2 as equal. It assumes a decimal separator and no thousands separators. Keys are always exact.</p>
+<p><b>Column changes.</b> New and removed columns appear separately. Only common columns affect a matched row's status. Open a group to see both source records.</p></dialog>
+</body></html>

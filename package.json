@@ -1,0 +1,14 @@
+{
+  "name": "sheetpair",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Compare CSV snapshots by one or two key columns, flag ambiguous rows and inspect each changed field.",
+  "license": "MIT",
+  "main": "engine.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --check ui.js && node --test tests/*.test.js"
+  }
+}
