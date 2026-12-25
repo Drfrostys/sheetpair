@@ -9,6 +9,7 @@
     "node": ">=20"
   },
   "scripts": {
-    "test": "node --check ui.js && node --test tests/*.test.js"
+    "test": "node --check ui.js && node --test tests/*.test.js",
+    "build": "node build.js"
   }
 }

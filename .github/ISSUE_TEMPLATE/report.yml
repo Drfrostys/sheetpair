@@ -1,0 +1,19 @@
+name: Report a problem
+description: Help reproduce a problem in SheetPair.
+body:
+  - type: markdown
+    attributes:
+      value: This issue is public. Use invented examples. Never include real logs, private records, credentials or personal data.
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce with fictional input
+      description: Include the browser or Node version and which options you used.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What did you expect and what happened?
+    validations:
+      required: true

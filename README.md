@@ -4,7 +4,7 @@
 
 Find what changed between two CSV exports. Match records by one or two columns, spot changed cells and see which rows need a human decision. Runs in a browser or from the command line with no packages to install.
 
-**[Download the ZIP](https://github.com/Drfrostys/sheetpair/archive/refs/heads/main.zip)** · [Sample exports](examples) · [Report an issue](https://github.com/Drfrostys/sheetpair/issues)
+**[Try the example](https://rawcdn.githack.com/Drfrostys/sheetpair/497717f2cb426eb9a3119aaaaed0f5b0d700cd72/index.html)** · **[Download the ZIP](https://github.com/Drfrostys/sheetpair/archive/refs/heads/main.zip)** · [Sample exports](examples) · [Report an issue](https://github.com/Drfrostys/sheetpair/issues)
 
 ## Try the inventory example
 
@@ -59,5 +59,11 @@ console.log(report(result, true)) // counts only
 Supports comma, semicolon, tab and pipe separators, escaped double quotes, quoted newlines and an optional UTF-8 BOM. Malformed rows and empty or repeated headings stop the comparison. Use up to 6 MB, 3 million UTF-16 code units, 20,000 data records, 150 columns, 128 characters per heading and 300,000 data cells per file. Spreadsheet workbooks must first be exported as CSV.
 
 Run `npm test` to check parsing, matching, summaries and CLI behavior. Contributions should include small fictional fixtures with expected counts. The initial implementation and tests were prepared with Codex assistance.
+
+## Single-file version
+
+Run `npm run build` with Node.js 20 or newer. Copy `dist/index.html` anywhere and open it offline. The page contains the CSS and JavaScript, with no external dependencies. The included Vercel configuration serves the `dist` folder.
+
+The live example uses a public CDN pinned to the first release. Select **Open the page** if the CDN shows its content notice. Use only invented samples there. Keep private data on an inspected offline copy.
 
 MIT license.
